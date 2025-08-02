@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Zone Fitness Studio - The Future of Fitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #0a0a0a;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.5)), url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=2575&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-section h1 {
+            text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.8);
+        }
+        .highlight-text {
+            color: #facc15; /* Yellow-400 */
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            background-color: #facc15; /* Yellow-400 */
+            color: #171717; /* Neutral-900 for text */
+        }
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(250, 204, 21, 0.3); /* Yellow shadow */
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: #facc15; /* Yellow-400 */
+        }
+        .plan-card.popular {
+             border-color: #facc15; /* Yellow-400 */
+             transform: scale(1.05);
+             box-shadow: 0 0 30px rgba(250, 204, 21, 0.4); /* Yellow shadow */
+        }
+        .fact-card {
+            background: #ca8a04; /* Yellow-600 */
+        }
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            background-color: #171717;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            border: 1px solid #facc15;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-backdrop:not(.hidden) .modal-content {
+            transform: scale(1);
+        }
+        .strikethrough {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        .gallery-img {
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-200">
+
+    <!-- Header -->
+    <header class="bg-black/70 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-black highlight-text">Health Zone</a>
+            <nav class="hidden md:flex space-x-6 items-center text-sm font-medium">
+                <a href="#about" class="hover:text-yellow-400 transition-colors">About</a>
+                <a href="#services" class="hover:text-yellow-400 transition-colors">Services</a>
+                <a href="#gallery" class="hover:text-yellow-400 transition-colors">Gallery</a>
+                <a href="#plans" class="hover:text-yellow-400 transition-colors">Plans</a>
+                <a href="#contact" class="hover:text-yellow-400 transition-colors">Contact</a>
+            </nav>
+            <a href="#plans" class="hidden md:inline-block font-bold py-2 px-5 rounded-lg cta-button">Join Now</a>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90 p-4">
+            <a href="#about" class="mobile-nav-link block py-2 px-4 text-sm hover:bg-gray-800 rounded">About</a>
+            <a href="#services" class="mobile-nav-link block py-2 px-4 text-sm hover:bg-gray-800 rounded">Services</a>
+            <a href="#gallery" class="mobile-nav-link block py-2 px-4 text-sm hover:bg-gray-800 rounded">Gallery</a>
+            <a href="#plans" class="mobile-nav-link block py-2 px-4 text-sm hover:bg-gray-800 rounded">Plans</a>
+            <a href="#contact" class="mobile-nav-link block py-2 px-4 text-sm hover:bg-gray-800 rounded">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section h-screen flex items-center justify-center text-center pt-20">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-7xl font-extrabold mb-4 leading-tight">
+                Engineer Your <span class="highlight-text">Evolution</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Welcome to the next generation of fitness. We fuse AI-driven personalization with elite coaching and a vibrant community to redefine your limits.
+            </p>
+            <a href="#booking" class="font-bold py-4 px-10 rounded-lg text-lg cta-button">
+                Book Your First Session
+            </a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-24 bg-black">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">More Than a Gym. <span class="highlight-text">A Movement.</span></h2>
+            <p class="text-gray-400 max-w-3xl mx-auto mb-12">
+                Health Zone was born from a simple idea: fitness should be personal, intelligent, and inspiring. We've created an ecosystem that supports every aspect of your wellness journey. Our team of certified coaches, with over a decade of industry experience, is dedicated to a holistic, results-driven approach. We leverage technology not to replace human connection, but to enhance it, ensuring every member unlocks their true potential.
+            </p>
+             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card p-6">
+                    <i class="fas fa-map-marked-alt text-4xl highlight-text mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">3 Elite Locations</h3>
+                    <p class="text-gray-400">Train at our state-of-the-art studios in Kukatpally, Moosapet, & Pragathi Nagar.</p>
+                </div>
+                <div class="card p-6">
+                    <i class="fas fa-certificate text-4xl highlight-text mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Certified Excellence</h3>
+                    <p class="text-gray-400">Our trainers hold top-tier certifications and are committed to continuous learning.</p>
+                </div>
+                <div class="card p-6">
+                    <i class="fas fa-globe text-4xl highlight-text mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Global & Home Access</h3>
+                    <p class="text-gray-400">Join our premium online or home-based programs from anywhere in the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">The <span class="highlight-text">Health Zone</span> Advantage</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card p-8 text-center flex flex-col">
+                    <i class="fas fa-robot text-5xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3">AI Workout Planner</h3>
+                    <p class="text-gray-400 flex-grow">Intelligent plans that adapt to your progress, goals, and feedback for hyper-personalized training.</p>
+                </div>
+                <div class="card p-8 text-center flex flex-col">
+                    <i class="fas fa-apple-alt text-5xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3">Nutrition & Diet Plans</h3>
+                    <p class="text-gray-400 flex-grow">Fuel your transformation with custom meal plans via paid consulting from our certified nutritionists.</p>
+                </div>
+                <div class="card p-8 text-center flex flex-col">
+                    <i class="fas fa-tachometer-alt text-5xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3">Client Dashboard</h3>
+                    <p class="text-gray-400 mb-6 flex-grow">Track gym check-ins, view online reservations, monitor workout history, and visualize your progress.</p>
+                    <button id="access-dashboard-btn" class="mt-auto w-full text-center bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-yellow-500 hover:text-black transition-colors">Access Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-black">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-12">Step Inside <span class="highlight-text">Our World</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2670&auto=format&fit=crop" alt="Gym interior with modern equipment" class="w-full h-full object-cover gallery-img">
+                </div>
+                <div class="overflow-hidden rounded-lg lg:col-span-2">
+                     <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2670&auto=format&fit=crop" alt="Group fitness class in session" class="w-full h-full object-cover gallery-img">
+                </div>
+                <div class="overflow-hidden rounded-lg lg:col-span-2">
+                     <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2669&auto=format&fit=crop" alt="Personal training session with a client" class="w-full h-full object-cover gallery-img">
+                </div>
+                 <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2670&auto=format&fit=crop" alt="Weightlifting area with barbells" class="w-full h-full object-cover gallery-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Plans Section -->
+    <section id="plans" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Find Your <span class="highlight-text">Perfect Plan</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Plan 1: Flexi-Hour -->
+                <div class="card plan-card p-8 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4">Flexi-Hour</h3>
+                    <p class="text-4xl font-extrabold mb-1">₹250<span class="text-lg font-medium text-gray-400">/hr</span></p>
+                    <p class="text-xs text-gray-500 mb-4">+ 18% GST</p>
+                    <ul class="space-y-3 text-gray-400 mb-8 flex-grow text-sm">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Pay-as-you-go Access</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Full Equipment Use</li>
+                    </ul>
+                    <button class="plan-button mt-auto w-full text-center bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors" data-plan="Flexi-Hour">Get Started</button>
+                </div>
+                <!-- Plan 2: Monthly Pro -->
+                <div class="card plan-card p-8 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4">Monthly Pro</h3>
+                    <p class="text-4xl font-extrabold mb-1">₹2,500<span class="text-lg font-medium text-gray-400">/mo</span></p>
+                    <p class="text-xs text-gray-500 mb-4">+ 18% GST</p>
+                    <ul class="space-y-3 text-gray-400 mb-8 flex-grow text-sm">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Unlimited Access</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Basic Group Classes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>AI Workout Planner</li>
+                    </ul>
+                    <button class="plan-button mt-auto w-full text-center bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors" data-plan="Monthly Pro">Get Started</button>
+                </div>
+                <!-- Plan 3: Quarterly Elite (Popular) -->
+                <div class="card plan-card popular p-8 flex flex-col relative">
+                    <span class="absolute top-0 right-0 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-bl-lg">POPULAR</span>
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">Quarterly Elite</h3>
+                    <p class="text-4xl font-extrabold mb-1">₹6,500<span class="text-lg font-medium text-gray-400">/qtr</span></p>
+                    <p class="text-xs text-gray-500 mb-4">+ 18% GST</p>
+                    <ul class="space-y-3 text-gray-300 mb-8 flex-grow text-sm">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>All Monthly Benefits</li>
+                        <li class="flex items-center"><i class="fas fa-star text-yellow-400 mr-2"></i><span class="font-bold">Get 30 Days Free!</span></li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Client Dashboard Access</li>
+                    </ul>
+                    <button class="plan-button mt-auto w-full text-center font-bold py-3 px-6 rounded-lg cta-button" data-plan="Quarterly Elite">Choose Plan</button>
+                </div>
+                <!-- Plan 4: Yearly Beast -->
+                <div class="card plan-card p-8 flex flex-col relative">
+                    <span class="absolute top-0 -right-2 -top-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full animate-pulse">20% OFF</span>
+                    <h3 class="text-2xl font-bold mb-4">Yearly Beast</h3>
+                    <div class="mb-1">
+                        <p class="text-2xl font-bold strikethrough text-gray-500 inline-block">₹20,000</p>
+                        <p class="text-4xl font-extrabold text-yellow-400 inline-block">₹16,000<span class="text-lg font-medium text-gray-400">/yr</span></p>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-4">+ 18% GST</p>
+                    <ul class="space-y-3 text-gray-400 mb-8 flex-grow text-sm">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>All Quarterly Benefits</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>10 Personal Training Sessions</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Free Nutrition Plan</li>
+                    </ul>
+                    <button class="plan-button mt-auto w-full text-center bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors" data-plan="Yearly Beast">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fun Facts Section -->
+    <section class="py-24 bg-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Did You <span class="highlight-text">Know?</span></h2>
+            <div id="fun-facts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Fun facts will be dynamically inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral Bonuses Section -->
+    <section id="referrals" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <h2 class="text-4xl font-bold mb-4">Grow the Community, <span class="highlight-text">Get Rewarded</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-12">Fitness is better with friends. Invite them to Health Zone and unlock exclusive bonuses.</p>
+            </div>
+            <div class="card p-8 md:p-12 rounded-lg flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/2">
+                    <h3 class="text-3xl font-bold mb-4">How It Works</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><i class="fas fa-share-alt text-xl text-yellow-400 mr-4 mt-1"></i><div><span class="font-bold">Share Your Code:</span> Every member gets a unique referral code in their dashboard.</div></li>
+                        <li class="flex items-start"><i class="fas fa-user-plus text-xl text-yellow-400 mr-4 mt-1"></i><div><span class="font-bold">Friend Joins:</span> Your friend gets 15% off their first month's membership using your code.</div></li>
+                        <li class="flex items-start"><i class="fas fa-gift text-xl text-yellow-400 mr-4 mt-1"></i><div><span class="font-bold">You Get Bonuses:</span> For every successful referral, you get 30 days of membership free!</div></li>
+                    </ul>
+                    <div class="mt-6">
+                        <button id="get-referral-btn" class="font-bold py-2 px-6 rounded-lg cta-button">Get My Code</button>
+                        <p id="referral-code-display" class="mt-4 text-lg hidden">Your code: <span class="font-bold highlight-text tracking-widest"></span></p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 text-center">
+                    <i class="fas fa-users text-8xl text-white/50"></i>
+                    <p class="mt-4 font-bold text-2xl">Refer 5 Friends, Get <span class="highlight-text">30 Days Free!</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Enquiry Form Section -->
+    <section id="contact" class="py-24 bg-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12">Ready to <span class="highlight-text">Begin?</span></h2>
+            <div class="max-w-3xl mx-auto card p-8 rounded-lg">
+                <form id="contact-form">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <input type="text" id="form-name" placeholder="Your Name" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 border border-gray-700" required>
+                        <input type="email" id="form-email" placeholder="Your Email" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 border border-gray-700" required>
+                    </div>
+                    <div class="mb-6">
+                         <select id="form-interest" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 border border-gray-700" required>
+                            <option value="">I'm interested in...</option>
+                            <option value="Flexi-Hour">Flexi-Hour Plan</option>
+                            <option value="Monthly Pro">Monthly Pro Plan</option>
+                            <option value="Quarterly Elite">Quarterly Elite Plan</option>
+                            <option value="Yearly Beast">Yearly Beast Plan</option>
+                            <option value="Personal Training">Personal Training</option>
+                            <option value="Online Training">Online/Home Training</option>
+                            <option value="General Enquiry">General Enquiry</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <textarea id="form-message" placeholder="Your Message" rows="5" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 border border-gray-700" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="font-bold py-3 px-10 rounded-lg text-lg cta-button">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section id="app-download" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-4">Train on the <span class="highlight-text">Go</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">Download the Health Zone app to book sessions, track progress, and access your AI workout plan from anywhere.</p>
+            <div class="flex justify-center items-center space-x-4">
+                <a href="#" class="bg-black text-white py-3 px-6 rounded-lg flex items-center space-x-3 hover:bg-gray-800 transition-colors">
+                    <i class="fab fa-apple text-3xl"></i>
+                    <div>
+                        <p class="text-xs">Download on the</p>
+                        <p class="text-xl font-semibold">App Store</p>
+                    </div>
+                </a>
+                <a href="#" class="bg-black text-white py-3 px-6 rounded-lg flex items-center space-x-3 hover:bg-gray-800 transition-colors">
+                    <i class="fab fa-google-play text-2xl"></i>
+                    <div>
+                        <p class="text-xs">GET IT ON</p>
+                        <p class="text-xl font-semibold">Google Play</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-center md:text-left">
+                <div class="md:col-span-1">
+                    <h3 class="text-2xl font-bold highlight-text mb-4">Health Zone</h3>
+                    <p class="text-gray-500">The Future of Fitness. Personalized.</p>
+                     <div class="flex justify-center md:justify-start space-x-4 mt-6">
+                        <a href="#" class="text-gray-500 hover:text-yellow-400 transition-colors"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-yellow-400 transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-yellow-400 transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Explore</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-yellow-400">About Us</a></li>
+                        <li><a href="#services" class="hover:text-yellow-400">Services</a></li>
+                        <li><a href="#plans" class="hover:text-yellow-400">Plans</a></li>
+                        <li><a href="#" class="hover:text-yellow-400">Blog</a></li>
+                        <li><a href="#" class="hover:text-yellow-400">Careers</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h3 class="text-xl font-bold mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-yellow-400">Help & Support</a></li>
+                        <li><a href="#" class="hover:text-yellow-400">Terms of Service</a></li>
+                        <li><a href="#contact" class="hover:text-yellow-400">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact</h3>
+                     <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2 text-yellow-400"></i>info@healthzone.com</li>
+                        <li><i class="fas fa-phone mr-2 text-yellow-400"></i>+91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i>Hyderabad, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500">&copy; 2025 Health Zone Fitness Studio. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dashboard Login Modal -->
+    <div id="dashboard-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+            <h3 class="text-2xl font-bold text-center mb-6 highlight-text">Client Dashboard Login</h3>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="login-email" class="block mb-2 text-sm font-bold text-gray-400">Email</label>
+                    <input type="email" id="login-email" placeholder="you@example.com" class="w-full bg-gray-800 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 border border-gray-700">
+                </div>
+                <div class="mb-6">
+                    <label for="login-password" class="block mb-2 text-sm font-bold text-gray-400">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" class="w-full bg-gray-800 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 border border-gray-700">
+                </div>
+                <button type="submit" class="w-full font-bold py-3 px-10 rounded-lg text-lg cta-button">Login</button>
+                <p class="text-xs text-gray-500 text-center mt-4">This is a demo. Dashboard functionality is coming soon!</p>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Daily Fun Facts ---
+            const funFacts = [
+                { fact: "Music can boost your workout performance by up to 15%." },
+                { fact: "A pound of muscle takes up less space than a pound of fat, which is why you can look leaner at the same weight." },
+                { fact: "Regular physical activity can improve memory and cognitive function." },
+                { fact: "Being just 2% dehydrated can significantly decrease your performance levels." },
+                { fact: "Laughing is a mini-workout! It can burn calories and work your abs." },
+                { fact: "The human body has more than 600 muscles." },
+                { fact: "Exercise helps your skin by increasing blood flow, which nourishes skin cells." },
+                { fact: "You use 200 muscles to take a single step." },
+                { fact: "Stretching increases blood flow to your muscles and can help reduce the risk of injury." },
+                { fact: "A good night's sleep is crucial for muscle repair and growth after a workout." }
+            ];
+            const funFactsContainer = document.getElementById('fun-facts-container');
+            if (funFactsContainer) {
+                const dayOfMonth = new Date().getDate();
+                // Use a few facts based on the day to fill the 4 cards
+                const factIndices = [
+                    dayOfMonth % funFacts.length,
+                    (dayOfMonth + 1) % funFacts.length,
+                    (dayOfMonth + 2) % funFacts.length,
+                    (dayOfMonth + 3) % funFacts.length
+                ];
+                
+                let factsHTML = '';
+                factIndices.forEach(index => {
+                    factsHTML += `
+                        <div class="fact-card p-6 rounded-lg text-white">
+                            <p><span class="font-bold">Fact:</span> ${funFacts[index].fact}</p>
+                        </div>
+                    `;
+                });
+                funFactsContainer.innerHTML = factsHTML;
+            }
+
+
+            // --- Mobile menu toggle ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Close mobile menu when a link is clicked ---
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            
+            // --- Contact Form Functionality ---
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent actual form submission
+                
+                const name = document.getElementById('form-name').value;
+                const email = document.getElementById('form-email').value;
+                const interest = document.getElementById('form-interest').value;
+                const message = document.getElementById('form-message').value;
+
+                if (name && email && interest && message) {
+                    alert('Thank you for your message! We will get back to you shortly.');
+                    contactForm.reset(); // Clear the form
+                } else {
+                    alert('Please fill out all the fields before sending.');
+                }
+            });
+
+            // --- Simulated Dashboard Modal Functionality ---
+            const dashboardModal = document.getElementById('dashboard-modal');
+            const accessDashboardBtn = document.getElementById('access-dashboard-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const loginForm = document.getElementById('login-form');
+
+            accessDashboardBtn.addEventListener('click', () => {
+                dashboardModal.classList.remove('hidden');
+            });
+
+            const closeModal = () => {
+                dashboardModal.classList.add('hidden');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            
+            dashboardModal.addEventListener('click', (e) => {
+                if (e.target === dashboardModal) {
+                     closeModal();
+                }
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Login successful! Welcome to your simulated dashboard.');
+                closeModal();
+            });
+
+            // --- Referral Code Generator ---
+            const getReferralBtn = document.getElementById('get-referral-btn');
+            const referralDisplay = document.getElementById('referral-code-display');
+            const referralCodeSpan = referralDisplay.querySelector('span');
+
+            getReferralBtn.addEventListener('click', () => {
+                const randomCode = Math.random().toString(36).substring(2, 10).toUpperCase();
+                referralCodeSpan.textContent = randomCode;
+                referralDisplay.classList.remove('hidden');
+            });
+
+            // --- Plan Button Functionality ---
+            const planButtons = document.querySelectorAll('.plan-button');
+            const interestSelect = document.getElementById('form-interest');
+            const contactSection = document.getElementById('contact');
+
+            planButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const planName = button.getAttribute('data-plan');
+                    if (planName && interestSelect) {
+                        interestSelect.value = planName;
+                        contactSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
